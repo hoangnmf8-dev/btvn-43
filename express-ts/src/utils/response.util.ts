@@ -1,7 +1,7 @@
 import { Response } from "express";
-import { ResponseUser, ErrorResponse, LoginUserData } from "../types/user.type";
+import { ResponseUser, ErrorResponse } from "../types/user.type";
 
-export const successResponse = (res: Response, data: ResponseUser | LoginUserData, message: string, status = 200) => {
+export const successResponse = (res: Response, data: ResponseUser, message: string, status = 200) => {
   return res.status(status).json({
     success: true,
     message, 

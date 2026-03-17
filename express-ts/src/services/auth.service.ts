@@ -1,6 +1,6 @@
 import BadRequest from "../exceptions/badRequest.exception";
 import ConflictException from "../exceptions/conflict.exception";
-import { LoginUserData, User, UserData } from "../types/user.type";
+import { LoginUserData, ResponseUser, User, UserData } from "../types/user.type";
 
 const users: User[] = [
   {
@@ -12,7 +12,7 @@ const users: User[] = [
 ];
 
 export const authService = {
-  createUser: (userData: UserData) => {
+  createUser: (userData: UserData): ResponseUser => {
     const isExistUser = users.find((user) => {
       if (user.email === userData.email) {
         return true;
@@ -31,7 +31,7 @@ export const authService = {
       fullName: userData.fullName,
     };
   },
-  getUser: (userData: LoginUserData) => {
+  getUser: (userData: LoginUserData): ResponseUser => {
     const isExistUser = users.find(user => {
       if(user.email === userData.email) {
         return true;
@@ -42,6 +42,9 @@ export const authService = {
     if(!isExistUser) {
       throw new BadRequest("The account has not been registered!");
     }
-    return userData;
+    return {
+      email: isExistUser.email,
+      fullName: isExistUser.fullName
+    };
   }
 };
